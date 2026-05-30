@@ -68,7 +68,7 @@ pip install -e .
 Create `main.py`:
 
 ```python
-from agentapi import AgentAPI, Agent, InMemoryMemory, create_conversation_id
+from agentapi import AgentAPI, Agent
 
 app = AgentAPI()
 
@@ -81,16 +81,13 @@ agent = Agent(
 
 
 @app.chat("/chat")
-async def chat(message: str, conversation_id: str | None = None):
-  # create a conversation id for anonymous users
-  conversation_id = conversation_id or create_conversation_id()
-  return await agent.run(message, conversation_id=conversation_id)
+async def chat(message: str):
+  return await agent.run(message)
 
 
 @app.chat("/stream")
-async def stream_chat(message: str, conversation_id: str | None = None):
-  conversation_id = conversation_id or create_conversation_id()
-  return agent.stream(message, conversation_id=conversation_id)
+async def stream_chat(message: str):
+  return agent.stream(message)
 ```
 
 Run the app:
